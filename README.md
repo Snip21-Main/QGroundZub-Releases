@@ -4,6 +4,10 @@ Public binary/update channel for QGroundZub.
 
 This repository intentionally contains **no QGroundZub source code**. The application source remains in the private `Snip-21/QGroundZub` repository.
 
+## Operator laptop setup
+
+- [Windows Firewall Setup](WINDOWS_FIREWALL_SETUP.md) — ready-to-copy PowerShell commands for a newly installed QGroundZub operator laptop.
+
 ## Operator update channel
 
 `latest.json` is the single manifest read by installed QGroundZub clients.
