@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "version": "0.11.3",
+  "version": "0.11.4",
   "windows": {
-    "url": "https://github.com/Snip21-Main/QGroundZub-Releases/releases/download/0.11.3/QGroundZub-installer-AMD64.exe",
-    "sha256": "fdff72250330ff4effff7ac122b649c652a994d5c07f7b340ddefaa51ea9de01",
-    "size": 144963265
+    "url": "https://github.com/Snip21-Main/QGroundZub-Releases/releases/download/0.11.4/QGroundZub-installer-AMD64.exe",
+    "sha256": "540db634e44c91b80795ec0bc5326e3c243e4255d87568f79a33943d17abcbb5",
+    "size": 150079502
   },
-  "notes": "Added provider-neutral Network Health and Camera Priority for Raspberry Pi and MikroTik, Stable Video enabled by default with fast isolated-camera recovery and shared-outage suppression, dedicated PCMU/PCMA camera receive audio, exclusive rover handover, automatic camera role mapping, and updated Ukrainian operator controls including SD/HD stream controls."
+  "notes": "Added route creation/editing with route library support, multi-library points of interest with independent visibility and active-library selection, improved route editing controls and colors, Auto Live and direct WHEP/WebRTC, improved video freshness/recovery, Network Health, and Camera QoS."
 }
