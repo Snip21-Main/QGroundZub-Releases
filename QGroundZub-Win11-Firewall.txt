@@ -1,0 +1,43 @@
+# QGroundZub - Windows 11 Firewall setup
+# 1. Install QGroundZub on the new laptop.
+# 2. Open PowerShell as Administrator.
+# 3. Copy everything from the $exe line through the last line into PowerShell.
+# You can safely repeat this setup after reinstalling QGroundZub.
+# Do not disable Windows Firewall globally.
+
+$exe = Join-Path $env:ProgramFiles "QGroundZub\bin\QGroundZub.exe"
+
+if (-not (Test-Path -LiteralPath $exe)) {
+    throw "QGroundZub.exe not found at: $exe"
+}
+
+$appRule = "QGroundZub App Inbound"
+$mavRule = "QGroundZub MAVLink UDP 14552"
+
+# Remove only the two rules managed by this setup, to avoid duplicates.
+Get-NetFirewallRule -DisplayName $appRule -ErrorAction SilentlyContinue |
+    Remove-NetFirewallRule
+Get-NetFirewallRule -DisplayName $mavRule -ErrorAction SilentlyContinue |
+    Remove-NetFirewallRule
+
+# Permit incoming traffic to QGroundZub.exe on Private and Public profiles.
+New-NetFirewallRule `
+    -DisplayName $appRule `
+    -Direction Inbound `
+    -Program $exe `
+    -Action Allow `
+    -Profile Private,Public
+
+# Permit the incoming MAVLink UDP connection used by QGroundZub.
+New-NetFirewallRule `
+    -DisplayName $mavRule `
+    -Direction Inbound `
+    -Protocol UDP `
+    -LocalPort 14552 `
+    -Action Allow `
+    -Profile Any
+
+Write-Host ""
+Write-Host "QGroundZub firewall rules installed:"
+Get-NetFirewallRule -DisplayName "QGroundZub*" |
+    Format-Table DisplayName, Enabled, Direction, Action, Profile

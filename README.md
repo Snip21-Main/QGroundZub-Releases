@@ -6,7 +6,9 @@ This repository intentionally contains **no QGroundZub source code**. The applic
 
 ## Operator laptop setup
 
-- [Windows Firewall Setup](WINDOWS_FIREWALL_SETUP.md) — ready-to-copy PowerShell commands for a newly installed QGroundZub operator laptop.
+- [Windows Firewall Setup](WINDOWS_FIREWALL_SETUP.md) — documented PowerShell commands for a newly installed QGroundZub operator laptop.
+- [QGroundZub-Win11-Firewall.txt](QGroundZub-Win11-Firewall.txt) — plain-text, ready-to-copy PowerShell commands. Install QGroundZub, open **PowerShell as Administrator**, and paste the code block from `$exe` to the end. The setup is safe to repeat and does **not** turn off Windows Firewall.
+- **Each newly published GitHub Release automatically gets `QGroundZub-Win11-Firewall.txt` attached as a separate asset** via [Attach Windows 11 firewall instructions](.github/workflows/attach-firewall-setup.yml). This happens when the draft is **published**, not while editing a draft. Check the asset appears in the release; if the workflow fails, upload the file from the repository manually before distributing the link. Older releases are not changed automatically.
 
 ## Operator update channel
 
@@ -27,7 +29,8 @@ For a new operator release:
 7. write a short GitHub Release description summarizing what changed in that exact version before publishing the release;
 8. upload the exact validated installer asset;
 9. calculate/verify its SHA-256 and size;
-10. update `latest.json` last, pointing to that exact release asset and including concise operator-facing notes.
+10. publish the release and confirm its **Assets** include both `QGroundZub-installer-AMD64.exe` and the automatically attached `QGroundZub-Win11-Firewall.txt` (upload the TXT manually if necessary);
+11. update `latest.json` last, pointing to that exact release installer asset and including concise operator-facing notes.
 
 Before considering a release complete, the following four user-facing descriptions must agree on the version and key changes:
 

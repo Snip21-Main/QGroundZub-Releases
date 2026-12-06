@@ -1,0 +1,27 @@
+name: Attach Windows 11 firewall instructions to releases
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  attach-firewall-setup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out current release support files
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Upload firewall PowerShell instructions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          test -s QGroundZub-Win11-Firewall.txt
+          gh release upload "$RELEASE_TAG" QGroundZub-Win11-Firewall.txt --repo "$GITHUB_REPOSITORY" --clobber
