@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "version": "0.11.4",
+  "version": "0.11.5",
   "windows": {
-    "url": "https://github.com/Snip21-Main/QGroundZub-Releases/releases/download/0.11.4/QGroundZub-installer-AMD64.exe",
-    "sha256": "540db634e44c91b80795ec0bc5326e3c243e4255d87568f79a33943d17abcbb5",
-    "size": 150079502
+    "url": "https://github.com/Snip21-Main/QGroundZub-Releases/releases/download/0.11.5/QGroundZub-installer-AMD64.exe",
+    "sha256": "54c789476222ca97957897d797b6b6abeb66c735d44ebebc6578b4c23cca4ec2",
+    "size": 150152721
   },
-  "notes": "Added route creation/editing with route library support, multi-library points of interest with independent visibility and active-library selection, improved route editing controls and colors, Auto Live and direct WHEP/WebRTC, improved video freshness/recovery, Network Health, and Camera QoS."
+  "notes": "QGroundZub 0.11.5: операторська інтеграція Чуйки 3.0, перегляд і вибір знайдених частот, дії джойстика; спільна Nova-сумісна обробка RTSP і WHEP/WebRTC; оновлені режими Normal, Auto Live (50 мс, відновлення ~1 с) і Stable (TCP, 100 мс, відновлення ~1,5 с)."
 }
